@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>HP Laptop Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-laptop" style="color:#fff"></i></div>
+            HP Laptop Finder
+        </div>
+        <div class="header-right">
+            <div class="count-badge"><span id="count">0</span> produits</div>
+            <button class="btn-config" id="openModal">
+                <i class="fas fa-sliders"></i> Configurer le scraping
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+    <div class="filters-bar">
+        <div class="filter-group">
+            <label>Recherche</label>
+            <input id="search" type="text" placeholder="Modele, processeur, RAM...">
+        </div>
+        <div class="filter-group">
+            <label>Prix max ($)</label>
+            <input id="maxPrice" type="number" min="0" placeholder="ex: 1200">
+        </div>
+        <div class="filter-group">
+            <label>RAM min (Go)</label>
+            <input id="minRam" type="number" min="0" placeholder="ex: 8">
+        </div>
+        <div class="filter-group">
+            <label>Stockage min (Go)</label>
+            <input id="minStorage" type="number" min="0" placeholder="ex: 512">
+        </div>
+        <button class="btn-apply" id="applyFilters">Filtrer</button>
+        <button class="btn-reset" id="resetFilters">Reset</button>
+    </div>
+
+    <!-- SORT BAR -->
+    <div class="sort-bar">
+        <p class="results-info"><strong id="resultCount">0</strong> resultats</p>
+        <select class="sort-select" id="sortSelect">
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix decroissant</option>
+            <option value="name-asc">Nom A-Z</option>
+        </select>
+    </div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <p class="loader-text">Scraping en cours...</p>
+    </div>
+
+    <!-- EMPTY -->
+    <div id="noResults">
+        <i class="fas fa-search"></i>
+        <p style="font-size:1.1rem;margin-bottom:6px;">Aucun produit trouve</p>
+        <p style="font-size:0.85rem;">Elargis les filtres ou relance le scraping</p>
+    </div>
+
+    <!-- GRID -->
+    <div id="productsGrid"></div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Configurer le scraping</h2>
+            <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="modal-site">
+            <div class="modal-site-header">
+                <span class="modal-site-name" style="color:var(--orange)"><i class="fab fa-amazon"></i> Amazon</span>
+                <span class="modal-site-max">Max disponible : 60</span>
+            </div>
+            <div class="modal-input-row">
+                <input class="modal-input" id="amazonCount" type="number" value="20" min="1" max="60">
+            </div>
+            <p class="modal-input-hint">Entre 1 et 60 produits</p>
+            <p class="modal-error" id="amazonError">Valeur invalide (1-60)</p>
+        </div>
+
+        <div class="modal-site">
+            <div class="modal-site-header">
+    <span class="modal-site-name" style="color:#0046BE">
+      <i class="fas fa-store"></i> Canada Computers
+    </span>
+                <span class="modal-site-max">Max disponible : 50</span>
+            </div>
+
+            <div class="modal-input-row">
+                <input
+                        class="modal-input"
+                        id="canadaCount"
+                        type="number"
+                        value="20"
+                        min="1"
+                        max="50"
+                >
+            </div>
+
+            <p class="modal-input-hint">Entre 1 et 50 produits</p>
+            <p class="modal-error" id="canadaError">Valeur invalide (1-50)</p>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-cancel" id="cancelModal">Annuler</button>
+            <button class="btn-launch" id="launchScraping">
+                <i class="fas fa-rocket"></i> Lancer le scraping
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
